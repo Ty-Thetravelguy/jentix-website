@@ -3,6 +3,12 @@
 Owner decision record + build spec for the repositioning shipped on branch
 `feat/site-refresh-2026-07`. Written 2026-07-09.
 
+> Superseded messaging note (2026-09-04): the public site must read well to
+> both TMC buyers and their corporate clients. References to internal
+> commercial mechanics, staff reward mechanics, "client-safe" and
+> "white-label" have been removed from public copy. The historical notes below
+> describe the July build, not the current messaging standard. See CLAUDE.md.
+
 ## Why
 
 Owner decision (2026-07-09, after advice from Michelle): stop advertising the

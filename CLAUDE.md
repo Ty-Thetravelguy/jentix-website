@@ -75,17 +75,22 @@ not "fix" it.
    risk sources (UK FCDO, US State Department, GDACS).
 3. Duty of care wording: "official travel advisories and disaster alerts,
    matched to your travellers". NEVER "keeps travellers safe" (liability).
-4. Never the word "Bill" - use "Invoice" if ever unavoidable in legal copy.
-   The profit ratio is "yield", never "markup" (saying the portal HIDES
-   "margin / markup" is fine - that names what clients cannot see).
-5. No CO2 methodology vendor names on the site (no DEFRA / Google TIM):
+4. Public copy must be comfortable for both TMC buyers and their corporate
+   clients. Do not name internal commercial mechanics (margin, markup, profit,
+   yield or supplier cost), staff reward mechanics (bonus or payout), or use
+   "client-safe" and "white-label". Describe capabilities positively with
+   terms such as commercial performance, secure, branded, permissioned and
+   organisation-specific. Detailed internal mechanics belong in private sales
+   conversations, not on the public site.
+5. Never the word "Bill" - use "Invoice" if ever unavoidable in legal copy.
+6. No CO2 methodology vendor names on the site (no DEFRA / Google TIM):
    say "recognised, defensible factors and a confidence level".
-6. No back-office vendor names (Midoco, Dolphin, ProCON) in marketing copy.
+7. No back-office vendor names (Midoco, Dolphin, ProCON) in marketing copy.
    Naming official public data sources (FCDO, State Dept, GDACS) is fine.
-7. Colour-blind-safe visuals (the owner is red/green colour-blind): never
+8. Colour-blind-safe visuals (the owner is red/green colour-blind): never
    encode meaning in red-vs-green; the map ramp is wheat -> orange on a muted
    blue base.
-8. Keep source files pure ASCII: HTML entities (&pound; &rarr; &middot;) in
+9. Keep source files pure ASCII: HTML entities (&pound; &rarr; &middot;) in
    markup, \u escapes in JS strings. No emojis anywhere.
 
 ## Reference

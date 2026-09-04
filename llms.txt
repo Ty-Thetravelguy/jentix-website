@@ -1,6 +1,6 @@
 # Jentix
 
-> Jentix is a travel intelligence platform for travel management companies (TMCs). It captures every booking in one record and turns it into live performance analytics, consultant targets, carbon insight, duty-of-care monitoring and client-ready reporting - with a secure, white-label client portal.
+> Jentix is a travel intelligence platform for travel management companies (TMCs). It captures every booking in one record and turns it into live performance analytics, consultant targets, carbon insight, duty-of-care monitoring and client-ready reporting - with a secure, branded client portal.
 
 Jentix is sold to travel management companies and corporate travel agencies. Everything works off a single unified travel record: a consultant's booking is captured and is reportable the moment it is made, so reporting is live on the business being written today.
 
@@ -8,10 +8,10 @@ Jentix is sold to travel management companies and corporate travel agencies. Eve
 - Unified travel record: flights, hotels, rail, car hire and transfers - twelve booking types in all - in a single model, attributed to who created and changed each booking.
 - Live performance analytics by consultant, team, division and agency.
 - Duty of care: official government travel advisories (UK FCDO, US State Department) and GDACS disaster alerts, monitored around the clock and matched to travellers' actual bookings - who is in an affected country now, who arrives next, with in-app alerts and an optional client-portal view.
-- Consultant targets and incentives: tiered schemes with gates, a live My Targets page with a projected bonus for every consultant, and payout reports with a full audit trail.
+- Consultant targets and performance: flexible schemes with configurable milestones and qualifying thresholds, a live My Targets page with progress and what-if views, and period-end results with a full audit trail.
 - Supplier analytics and drill-downs across air, rail, car and hotel.
 - Traveller intelligence: departure and arrival manifests, traveller tracking, booking lead-time analysis and advance-purchase savings.
-- A client-safe, white-label client portal: corporate clients self-serve their own travel, trips and reports; margin, markup and supplier costs can never be exposed to them.
+- A secure, branded client portal: each corporate client can self-serve its own travel, trips and reports, with organisation-level permissions and data separation enforced at the data layer.
 - 40+ self-serve reports that you can cut by the dimensions you track, run live, export to PDF, CSV and Excel, share straight to a client's dashboard, or send as a secure link with expiry and access logging.
 - Trip itineraries.
 - Sustainability: a carbon (CO2e) figure on every booking, with defensible factors and a confidence level, for client ESG reporting.

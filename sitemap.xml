@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jentix.io/</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-09-04</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://jentix.io/features.html</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-09-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jentix.io/about.html</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-09-04</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jentix.io/privacy.html</loc>
-    <lastmod>2026-07-15</lastmod>
+    <lastmod>2026-09-04</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>
