@@ -67,9 +67,21 @@ claim old missed emails have been recovered; this only protects new enquiries.
 
 ## Product screenshots
 
-`static/img/product/client-hotel-reporting.png` and
-`static/img/product/client-duty-of-care.png` are the owner's original November
-2026 screenshots from Downloads. The owner confirmed the displayed company
-names and records are demonstration data. CSS crops the application navigation
-from the public preview; the files themselves are unchanged. No testimonial,
-customer endorsement or founder portrait has been invented.
+The owner selected two screenshots from Downloads on 16 December 2026:
+
+- `Greenshot 2026-12-16 21.00.18.png` is copied unchanged to
+  `static/img/product/client-overview.png`: the overview with coloured travel
+  spend charts, carbon reporting and upcoming trips.
+- `Greenshot 2026-12-16 21.02.35.png` is copied unchanged to
+  `static/img/product/client-duty-of-care.png`: 46 travellers across 13 countries.
+
+The owner confirmed the displayed company names and records are demonstration
+data. Both screenshots already exclude application navigation and are shown
+in full. A CSS overlay omits the overview's methodology annotation from the
+marketing presentation, in line with the repository's messaging rules. The
+source image files and report figures are unchanged. No testimonial, customer
+endorsement or founder portrait has been invented.
+
+The replacement pair was reviewed in Chrome at desktop and 320px widths,
+including the enlarged overview and keyboard scrolling in the enlarged map.
+All 15 existing consent and contact-delivery checks pass.

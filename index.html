@@ -182,11 +182,10 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .product-card{min-width:0;border:1px solid var(--line);border-radius:16px;background:rgba(14,28,60,.65);overflow:hidden}
 .product-card button{display:block;width:100%;padding:0;border:0;color:inherit;background:none;text-align:left;cursor:zoom-in;font:inherit}
-.product-shot{aspect-ratio:2/1;overflow:hidden;background:#f5f6fa}
-.product-shot img{display:block;width:100%;height:auto}
-/* Show the relevant report detail; retain the owner's original screenshots. */
-.product-shot.hotel img{margin-top:-13.84%}
-.product-shot.duty img{margin-top:-12.25%}
+.product-shot{position:relative;aspect-ratio:2/1;overflow:hidden;background:#f5f6fa}
+.product-shot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top}
+/* Keep methodology vendor names out of the marketing presentation. */
+.product-shot.overview::after{content:"";position:absolute;left:30.2%;top:24.4%;width:18.7%;height:3.4%;background:#fff;pointer-events:none}
 .product-copy{display:block;padding:22px}
 .product-copy strong{display:block;font-size:1.1rem;margin-bottom:8px}
 .product-copy span{display:block;color:var(--muted);font-size:.94rem}
@@ -424,14 +423,14 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
     </div>
     <div class="product-grid">
       <article class="product-card">
-        <button type="button" data-product-view="hotel" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Enlarge the hotel reporting screenshot">
-          <div class="product-shot hotel"><img src="/static/img/product/client-hotel-reporting.png" width="1460" height="932" loading="lazy" decoding="async" alt="Jentix hotel reporting with spend, stays, room nights, average rates and a monthly spend chart, using demonstration data."></div>
-          <span class="product-copy"><strong>Understand the travel behind the numbers.</strong><span>Explore hotel spend over time, room nights, average rates and the hotel chains your clients use.</span><span class="product-open">View screenshot &nearr;</span></span>
+        <button type="button" data-product-view="overview" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Enlarge the travel overview screenshot">
+          <div class="product-shot overview"><img src="/static/img/product/client-overview.png" width="2974" height="1480" loading="lazy" decoding="async" alt="Jentix travel overview showing total spend, traveller numbers, carbon emissions, spend by travel type and upcoming travel, using demonstration data."></div>
+          <span class="product-copy"><strong>Understand the travel behind the numbers.</strong><span>See travel spend, traveller numbers, carbon emissions and upcoming trips in one clear overview.</span><span class="product-open">View screenshot &nearr;</span></span>
         </button>
       </article>
       <article class="product-card">
         <button type="button" data-product-view="duty" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Enlarge the duty-of-care screenshot">
-          <div class="product-shot duty"><img src="/static/img/product/client-duty-of-care.png" width="1469" height="927" loading="lazy" decoding="async" alt="Jentix duty-of-care map showing traveller counts, upcoming arrivals and official advisory sources, using demonstration data."></div>
+          <div class="product-shot duty"><img src="/static/img/product/client-duty-of-care.png" width="1482" height="746" loading="lazy" decoding="async" alt="Jentix duty-of-care world map showing 46 travellers across 13 countries, upcoming arrivals and travel advisory levels, using demonstration data."></div>
           <span class="product-copy"><strong>Know where your travellers are.</strong><span>See current trips and upcoming arrivals alongside official travel advisories and disaster alerts.</span><span class="product-open">View screenshot &nearr;</span></span>
         </button>
       </article>
@@ -826,7 +825,7 @@ var MAP_MARKS={"TR":[600,136.3],"PH":[843.9,240.9],"CL":[300.3,443]};
    shot.className='product-shot '+kind;
    image.src=source.getAttribute('src');image.alt=source.alt;
    image.width=source.width;image.height=source.height;
-   title.textContent=kind==='hotel'?'Hotel reporting':'Duty of care';
+   title.textContent=kind==='overview'?'Travel overview':'Duty of care';
    dialog.showModal();dialog.querySelector('.product-scroll').scrollLeft=0;
   });
  });
