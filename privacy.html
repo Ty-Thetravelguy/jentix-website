@@ -98,14 +98,21 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 .foot-links{display:flex;gap:26px;flex-wrap:wrap;list-style:none}
 .foot-links a{color:var(--muted);font-size:.9rem}
 .foot-meta{color:#5e6e92;font-size:.78rem;margin-top:22px;font-family:var(--mono)}
-.nt-toast{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;padding:11px 16px;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:.76rem;color:var(--muted);box-shadow:0 12px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;max-width:calc(100vw - 36px)}
-.nt-toast.show{opacity:1;transform:none}
-.nt-toast .nt-dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px rgba(61,220,132,.7);flex:none}
-.nt-toast a{color:var(--blue2);text-decoration:none;border-bottom:1px solid rgba(124,198,255,.3);transition:.2s}
-.nt-toast a:hover{color:var(--ink);border-bottom-color:var(--blue2)}
-.nt-close{background:none;border:0;color:var(--muted);font-size:1rem;line-height:1;cursor:pointer;padding:2px 4px;flex:none}
-.nt-close:hover{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.nt-toast{transition:opacity .2s ease;transform:none}}
+/* Marketing website cookie controls */
+.cookie-banner[hidden],.cookie-banner [hidden],.cookie-settings[hidden]{display:none!important}
+.cookie-banner{position:fixed;left:20px;bottom:20px;z-index:100;width:min(580px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;padding:22px;background:#0a1430;border:1px solid #344a76;border-radius:16px;box-shadow:0 16px 60px rgba(0,0,0,.5);color:var(--ink)}
+.cookie-banner h2{font-family:var(--display);font-size:1.15rem;line-height:1.3;letter-spacing:0;margin:0 0 10px}
+.cookie-banner p{font-size:.9rem;line-height:1.6;color:#b5c2df;margin:0 0 14px}
+.cookie-banner a{color:var(--blue2);text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;gap:12px}
+.cookie-actions button{flex:1;min-height:44px;padding:10px 16px;border:1px solid #6986b8;border-radius:8px;background:#14264a;color:var(--ink);font:600 .9rem var(--display);cursor:pointer}
+.cookie-actions button:hover{background:#20385f;border-color:var(--blue2)}
+.cookie-settings{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cookie-settings:hover{color:var(--ink)}
+.cookie-banner button:focus-visible,.cookie-banner a:focus-visible,.cookie-settings:focus-visible{outline:2px solid var(--blue2);outline-offset:4px}
+.cookie-banner .cookie-choice{font-family:var(--mono);font-size:.72rem;margin-top:12px;margin-bottom:0}
+.cookie-banner .cookie-close{display:block;margin-top:12px;font-size:.8rem;color:var(--blue2)}
+@media(max-width:480px){.cookie-banner{left:12px;bottom:12px;width:calc(100vw - 24px);padding:18px;max-height:calc(100dvh - 24px)}.cookie-actions{gap:8px}.cookie-actions button{padding:10px 8px}}
 @media(max-width:900px){
   .foot{grid-template-columns:1fr}
   .legal .wrap{grid-template-columns:1fr}
@@ -141,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
     <h1>Privacy Policy</h1>
     <div class="doc-meta">
       <span>Effective date: <b>November 2025</b></span>
-      <span>Last updated: <b>4 September 2026</b></span>
+      <span>Last updated: <b>16 December 2026</b></span>
     </div>
   </div>
 </section>
@@ -189,6 +196,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
       <section id="s3">
         <h2><span class="num">3</span>The personal data we collect, and why</h2>
         <p>If you visit our website, we may collect limited technical information such as your IP address and basic usage information necessary to operate and secure the site, together with any details you choose to give us when you contact us or make an enquiry (such as your name, email address, and the content of your message). We use this to respond to you and to run and protect our website.</p>
+        <p>With your consent, our marketing website uses Microsoft Clarity to understand which pages people visit, where they click and how far they scroll. Clarity collects interaction and device/browser information, page URLs, approximate location and pseudonymous identifiers to create heatmaps and session recordings. These recordings reconstruct activity on our pages; our contact form is masked so its contents are not included. This analytics is limited to our marketing website and is not installed in the Jentix application.</p>
         <p>If you are a user of the Jentix platform, we collect your name, email address, login credentials, and records of your activity within the platform. This includes security and audit logs: we record sign-ins and failed sign-in attempts (with the IP address they came from), and changes made to settings, permissions and other configuration, attributed to the account that made them. We use this to give you access to the service, to keep your account and your organisation's data secure, to investigate suspected misuse, to provide support, and to operate the platform properly.</p>
         <p>If a travel management company shares a secure report link with you, we record the email address the link is issued to and, when the link is opened, the time and IP address of the access. We use this to keep shared reports secure and to show the issuing organisation that their report reached the right recipient.</p>
         <p>If you are a business or billing contact of an organisation we work with, we collect your name, work contact details, and any billing information needed to administer the agreement and issue invoices. We use this to manage our relationship with your organisation, provide support, and handle billing.</p>
@@ -196,12 +204,12 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 
       <section id="s4">
         <h2><span class="num">4</span>Our legal bases for processing</h2>
-        <p>Where we act as controller, we rely on the following legal bases under UK data protection law. We process data to perform our contract with you or your organisation, or to take steps at your request before entering into a contract. We rely on our legitimate interests to operate, secure, support and improve our service — including security monitoring, audit logging and fraud prevention — to manage our business relationships, and to respond to enquiries, provided those interests are not overridden by your rights. Where we are required to, we process data to comply with a legal obligation. Where we rely on consent, you may withdraw it at any time.</p>
+        <p>Where we act as controller, we rely on the following legal bases under UK data protection law. We process data to perform our contract with you or your organisation, or to take steps at your request before entering into a contract. We rely on our legitimate interests to operate, secure, support and improve our service — including security monitoring, audit logging and fraud prevention — to manage our business relationships, and to respond to enquiries, provided those interests are not overridden by your rights. Where we are required to, we process data to comply with a legal obligation. Where we rely on consent, you may withdraw it at any time. We rely on your consent for optional Microsoft Clarity analytics on the marketing website. You can withdraw that consent using Cookie settings in the website footer.</p>
       </section>
 
       <section id="s5">
         <h2><span class="num">5</span>Who we share your data with</h2>
-        <p>We do not sell your personal data, and we do not share it with advertising networks. We do not use third-party advertising or third-party analytics services.</p>
+        <p>We do not sell your personal data. We use Microsoft Clarity for optional analytics on the marketing website, with your consent. We do not enable advertising storage or connect advertising integrations in Clarity.</p>
         <p>We do use a small number of trusted service providers ("sub-processors") to run our platform:</p>
         <ul class="subproc">
           <li><b>Railway</b> — application hosting <span class="loc">EU · Amsterdam</span></li>
@@ -212,6 +220,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
           <li><b>OpenAI</b> — (i) standardising hotel reference data such as hotel names and addresses; and (ii) generating written summaries of aggregated analytics (see the AI-generated summaries section). In both cases the information we send is limited by design and contains no personal data — hotel identity and location details in the first case, and aggregated figures only (with names, email addresses and identifiers excluded and screened out) in the second <span class="loc">United States</span></li>
         </ul>
         <p>Each of these providers is bound by contract to protect your data and to use it only for the purposes of providing their service to us. We may also disclose personal data where required to do so by law, or to a professional adviser under a duty of confidentiality.</p>
+        <p>Separately, the marketing website uses Microsoft Clarity for the analytics described above, EmailJS to deliver contact-form enquiries, and Google reCAPTCHA to protect the form from spam. Microsoft also processes Clarity data for its own purposes described in the <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>, including improving its products and services. Clarity is not a processor of the traveller or booking data held in the Jentix application.</p>
       </section>
 
       <section id="s6">
@@ -225,7 +234,8 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 
       <section id="s7">
         <h2><span class="num">7</span>Where your data is stored and international transfers</h2>
-        <p>Your personal data is stored and processed within the United Kingdom and the European Economic Area, except for the limited hotel reference-data processing and the AI summary processing described above, which involve a transfer to the United States. Where personal data is transferred outside the UK or EEA, we ensure appropriate safeguards required by UK data protection law are in place. As noted, the data used for both of those purposes is limited by design and is not intended to contain personal data.</p>
+        <p>Personal data held in the Jentix platform is stored and processed within the United Kingdom and the European Economic Area, except for the limited hotel reference-data processing and the AI summary processing described above, which involve a transfer to the United States. Where personal data is transferred outside the UK or EEA, we ensure appropriate safeguards required by UK data protection law are in place. As noted, the data used for both of those purposes is limited by design and is not intended to contain personal data.</p>
+        <p>Marketing-website analytics and contact-form services are separate from platform hosting. Microsoft and our website service providers may process website data outside the UK and EEA, including in the United States. Microsoft's Privacy Statement explains its international processing and transfer safeguards.</p>
       </section>
 
       <section id="s8">
@@ -240,11 +250,12 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
       <section id="s9">
         <h2><span class="num">9</span>How long we keep your data</h2>
         <p>We keep personal data only for as long as we need it. Data relating to the organisations we work with, and the booking data we process for them, is retained for the duration of our agreement with that organisation and deleted within 30 days of the agreement ending, unless we are required to keep it for longer by law. Account data for platform users is kept while the account is active. Security and audit logs — sign-in records, settings-change records and secure-link access records — are kept for 24 months and then deleted. AI summary records — the aggregated figures sent to the AI and the generated text — are kept for 24 months and then deleted. Enquiry and correspondence data is kept only for as long as needed to deal with the matter and for a reasonable period afterwards.</p>
+        <p>Microsoft Clarity normally retains session recordings for 30 days, and heatmap/click data for nine months. Recordings that are labelled or marked as favourites can be retained for nine months. Our website remembers your analytics choice for 180 days, after which we ask again. Withdrawing consent stops future collection; it does not automatically erase data already collected.</p>
       </section>
 
       <section id="s10">
         <h2><span class="num">10</span>How we protect your data</h2>
-        <p>We take the security of personal data seriously. We encrypt data in transit using TLS, and data in our database is encrypted at rest. Access to systems and data is restricted to authorised personnel on a role-based basis, and multi-factor authentication is enforced on administrative and infrastructure accounts. We keep the security and audit logs described in section 3 so that sign-ins and configuration changes can be traced to the account that made them; these logs are visible only to authorised Jentix personnel. We do not use third-party analytics, advertising, or error-monitoring services that would process your data.</p>
+        <p>We take the security of personal data seriously. We encrypt data in transit using TLS, and data in our database is encrypted at rest. Access to systems and data is restricted to authorised personnel on a role-based basis, and multi-factor authentication is enforced on administrative and infrastructure accounts. We keep the security and audit logs described in section 3 so that sign-ins and configuration changes can be traced to the account that made them; these logs are visible only to authorised Jentix personnel. The Jentix application does not use the marketing website's Clarity tracking. The optional website analytics described in this policy is separate from platform security and audit logging.</p>
       </section>
 
       <section id="s11">
@@ -255,7 +266,13 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 
       <section id="s12">
         <h2><span class="num">12</span>Cookies</h2>
-        <p>We use only the cookies necessary for our website and platform to function, such as session and security cookies that keep you signed in and protect against fraudulent requests. We do not use advertising cookies or third-party analytics cookies.</p>
+        <p>Our marketing website uses optional Microsoft Clarity analytics cookies only after you select Accept analytics. Choosing Reject analytics, or leaving the banner unanswered, keeps Clarity off. You can continue using the website either way.</p>
+        <ul>
+          <li><b>Analytics cookies:</b> Clarity uses <code>_clck</code> to recognise a returning browser and remember its Clarity preferences, and <code>_clsk</code> to join page views into a session. See <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" target="_blank" rel="noopener">Microsoft's cookie information</a> for details.</li>
+          <li><b>Your preference:</b> we store <code>jentix-marketing-consent-v1</code> in your browser's local storage to remember acceptance or rejection for 180 days. It is used only to manage your choice.</li>
+          <li><b>Form security:</b> Google reCAPTCHA helps protect our contact form from automated spam and may use cookies and device information for that purpose. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+        </ul>
+        <p>Use <button type="button" class="cookie-settings" data-cookie-settings hidden>Cookie settings</button> to change your choice or withdraw consent. Withdrawing consent stops Clarity and removes its first-party analytics cookies from this website. The analytics choice applies to this browser and website; it does not enable tracking in the Jentix application.</p>
       </section>
 
       <section id="s13">
@@ -291,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
     <div>
       <ul class="foot-links">
         <li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li>
-        <li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li>
+        <li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li><li><button type="button" class="cookie-settings" data-cookie-settings hidden>Cookie settings</button></li>
         <li><a href="mailto:sales@jentix.co.uk"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>sales@jentix.co.uk</a></li><li><a href="tel:+442038863661"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+44 20 3886 3661</a></li>
       </ul>
       <p class="foot-meta">Jentix Ltd. Registered in England and Wales. Company No. 16873303.<br>Registered office: 82A James Carter Road, Mildenhall, Bury St. Edmunds, England, IP28 7DE</p>
@@ -305,20 +322,119 @@ addEventListener('scroll',function(){document.getElementById('hdr').classList.to
  if(t)t.addEventListener('click',function(){h.classList.toggle('open')});
  document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open')})});})();
 </script>
-<div class="nt-toast" id="ntToast" role="status" aria-live="polite" hidden>
-  <span class="nt-dot" aria-hidden="true"></span>
-  <span>No cookies. No trackers. <a href="privacy.html#s12">Privacy</a></span>
-  <button class="nt-close" aria-label="Dismiss">&times;</button>
-</div>
-<script>
-(function(){var t=document.getElementById('ntToast');if(!t)return;
- try{if(sessionStorage.getItem('jx-nt'))return;}catch(e){}
- function hide(){t.classList.remove('show');setTimeout(function(){t.hidden=true},500)}
- setTimeout(function(){t.hidden=false;
-   requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('show')})});
-   try{sessionStorage.setItem('jx-nt','1')}catch(e){}
-   setTimeout(hide,7000);},900);
- t.querySelector('.nt-close').addEventListener('click',hide);})();
+<!-- Marketing website only: no Clarity request is made before consent. -->
+<section class="cookie-banner" id="cookieBanner" role="region" aria-labelledby="cookieTitle" hidden>
+  <h2 id="cookieTitle" tabindex="-1">Your privacy, your choice</h2>
+  <p>With your permission, we use Microsoft Clarity cookies to see how people use this website through heatmaps and session recordings. This helps us improve it. You can reject analytics and still use the site. <a href="privacy.html#s12">About cookies</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" id="cookieReject">Reject analytics</button>
+    <button type="button" id="cookieAccept">Accept analytics</button>
+  </div>
+  <p class="cookie-choice" id="cookieChoice" role="status" aria-live="polite"></p>
+  <button type="button" class="cookie-settings cookie-close" id="cookieClose" hidden>Close settings</button>
+</section>
+<script id="marketing-consent">
+(function(){
+ 'use strict';
+ var key='jentix-marketing-consent-v1',days=180,projectId='zu4b9jlxh5';
+ var banner=document.getElementById('cookieBanner');
+ var title=document.getElementById('cookieTitle');
+ var status=document.getElementById('cookieChoice');
+ var close=document.getElementById('cookieClose');
+ var settings=document.querySelectorAll('[data-cookie-settings]');
+ var choice=null,tagAdded=false,running=false,expiryTimer,returnFocus=null;
+ // Keep application subdomains, other paths and local previews out of Clarity.
+ var allowed=location.protocol==='https:'&&
+  /^(www\.)?jentix\.io$/.test(location.hostname)&&
+  ['/', '/index.html', '/features.html', '/about.html', '/privacy.html'].indexOf(location.pathname)!==-1;
+ function readChoice(){
+  try{
+   var value=JSON.parse(localStorage.getItem(key));
+   if(value&&value.version===1&&
+    (value.analytics==='accepted'||value.analytics==='rejected')&&
+    typeof value.expires==='number'&&value.expires>Date.now()&&
+    value.expires<=Date.now()+days*86400000)return value;
+  }catch(e){}
+  return null;
+ }
+ function clearAnalyticsCookies(){
+  if(!allowed)return;
+  ['_clck','_clsk'].forEach(function(name){
+   ['',location.hostname,'jentix.io'].forEach(function(domain){
+    document.cookie=name+'=; Max-Age=0; Path=/; SameSite=Lax; Secure'+(domain?'; Domain='+domain:'');
+   });
+  });
+  try{sessionStorage.removeItem('_cltk')}catch(e){}
+ }
+ function startAnalytics(){
+  if(!allowed||running)return;
+  running=true;
+  if(!tagAdded){
+   window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+   window.clarity('consentv2',{analytics_Storage:'granted',ad_Storage:'denied'});
+   var tag=document.createElement('script');tag.async=true;
+   tag.src='https://www.clarity.ms/tag/'+projectId;
+   tag.id='marketing-clarity';tagAdded=true;
+   document.head.appendChild(tag);
+  }else{
+   window.clarity('start');
+   window.clarity('consentv2',{analytics_Storage:'granted',ad_Storage:'denied'});
+  }
+ }
+ function stopAnalytics(){
+  if(tagAdded&&running&&typeof window.clarity==='function'){
+   // Remove pending grants if the SDK is still downloading, then stop it.
+   if(window.clarity.q)window.clarity.q=[];
+   // consentv2('denied') alone restarts cookieless recording; stop prevents that.
+   window.clarity('stop');
+  }
+  running=false;clearAnalyticsCookies();
+ }
+ function updateStatus(){
+  status.textContent=choice?'Analytics '+choice.analytics+'. Change your choice here at any time.':'Analytics stays off until you accept. You can change your choice in Cookie settings.';
+  close.hidden=!choice;
+ }
+ function applyChoice(value){
+  choice=value;clearTimeout(expiryTimer);
+  if(choice&&choice.analytics==='accepted')startAnalytics();else stopAnalytics();
+  updateStatus();
+  if(!choice)banner.hidden=false;
+  if(choice)expiryTimer=setTimeout(syncChoice,Math.min(choice.expires-Date.now(),2147483647));
+ }
+ function syncChoice(){applyChoice(readChoice())}
+ function hideBanner(){
+  banner.hidden=true;
+  if(returnFocus)returnFocus.focus();
+  else if(banner.contains(document.activeElement)&&settings.length)settings[0].focus({preventScroll:true});
+  returnFocus=null;
+ }
+ function saveChoice(value){
+  var next={version:1,analytics:value,expires:Date.now()+days*86400000};
+  try{
+   localStorage.removeItem(key);
+   localStorage.setItem(key,JSON.stringify(next));
+  }catch(e){
+   applyChoice(null);
+   status.textContent='Your browser could not save this choice. Analytics stays off.';
+   return;
+  }
+  applyChoice(next);hideBanner();
+ }
+ document.getElementById('cookieAccept').addEventListener('click',function(){saveChoice('accepted')});
+ document.getElementById('cookieReject').addEventListener('click',function(){saveChoice('rejected')});
+ close.addEventListener('click',hideBanner);
+ banner.addEventListener('keydown',function(event){if(event.key==='Escape'&&choice)hideBanner()});
+ settings.forEach(function(button){
+  button.hidden=false;
+  button.addEventListener('click',function(){
+   returnFocus=button;syncChoice();banner.hidden=false;title.focus();
+  });
+ });
+ window.addEventListener('storage',function(event){if(event.key===key||event.key===null)syncChoice()});
+ window.addEventListener('pageshow',syncChoice);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')syncChoice()});
+ syncChoice();
+})();
 </script>
 </body>
 </html>
