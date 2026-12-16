@@ -92,6 +92,10 @@ not "fix" it.
    blue base.
 9. Keep source files pure ASCII: HTML entities (&pound; &rarr; &middot;) in
    markup, \u escapes in JS strings. No emojis anywhere.
+10. Product, sales and demo copy speaks as Jentix using "we" and "us". Founder
+    biographies and "Meet the founder" are fine, but do not frame sales or
+    support as a one-person operation or promise a personal demo from Tyrone.
+    Do not invent team sizes or staff roles.
 
 ## Reference
 
