@@ -137,7 +137,7 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 .nav .logo-img{height:46px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:.92rem;
   padding:11px 20px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:.2s;white-space:nowrap}
-.btn-primary{background:linear-gradient(135deg,#ef6410,#d94e07);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(255,122,26,.34)}
+.btn-primary{background:linear-gradient(135deg,#b84405,#983605);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(255,122,26,.34)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,122,26,.5)}
 .btn-ghost{border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--blue);color:var(--blue2)}
@@ -182,7 +182,7 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .product-card{min-width:0;border:1px solid var(--line);border-radius:16px;background:rgba(14,28,60,.65);overflow:hidden}
 .product-card button{display:block;width:100%;padding:0;border:0;color:inherit;background:none;text-align:left;cursor:zoom-in;font:inherit}
-.product-shot{position:relative;aspect-ratio:2/1;overflow:hidden;background:#f5f6fa}
+.product-shot{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;background:#f5f6fa}
 .product-shot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top}
 /* Keep methodology vendor names out of the marketing presentation. */
 .product-shot.overview::after{content:"";position:absolute;left:30.2%;top:24.4%;width:18.7%;height:3.4%;background:#fff;pointer-events:none}
@@ -191,6 +191,10 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 .product-copy span{display:block;color:var(--muted);font-size:.94rem}
 .product-copy .product-open{margin-top:14px;color:var(--blue2);font-size:.84rem}
 .product-caption{color:var(--muted);font-size:.8rem;margin-top:18px}
+.product-description{padding:0 22px 22px;color:var(--muted);font-size:.94rem}
+.product-description summary{cursor:pointer;color:var(--blue2);padding:8px 0}
+.product-description p{margin-top:12px;line-height:1.65}
+.product-dialog-description{color:var(--muted);font-size:.94rem;line-height:1.65;margin-top:16px}
 .product-dialog{margin:auto;width:min(1400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:22px;border:1px solid #344a76;border-radius:16px;background:var(--bg2);color:var(--ink)}
 .product-dialog::backdrop{background:rgba(3,7,18,.85)}
 .product-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
@@ -290,7 +294,7 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .contact-form label{display:flex;flex-direction:column;gap:7px;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .contact-form input,.contact-form textarea{min-width:0;font-family:var(--display);background:rgba(7,13,31,.6);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font-size:1rem;font-weight:400;text-transform:none;letter-spacing:normal;width:100%}
-.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(58,160,255,.18)}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--blue2);outline-offset:2px;border-color:var(--blue);box-shadow:0 0 0 2px rgba(58,160,255,.18)}
 .contact-form textarea{resize:vertical;min-height:120px}
 .contact-form [hidden]{display:none!important}
 .btn-full{width:100%;justify-content:center}
@@ -305,7 +309,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 .foot p{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:42ch}
 .foot-links{display:flex;gap:26px;flex-wrap:wrap;list-style:none}
 .foot-links a{color:var(--muted);font-size:.9rem}
-.foot-meta{color:#5e6e92;font-size:.78rem;margin-top:22px;font-family:var(--mono)}
+.foot-meta{color:var(--muted);font-size:.78rem;margin-top:22px;font-family:var(--mono)}
 /* Marketing website cookie controls */
 .cookie-banner[hidden],.cookie-banner [hidden],.cookie-settings[hidden]{display:none!important}
 .cookie-banner{position:fixed;left:20px;bottom:20px;z-index:100;width:min(580px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;padding:22px;background:#0a1430;border:1px solid #344a76;border-radius:16px;box-shadow:0 16px 60px rgba(0,0,0,.5);color:var(--ink)}
@@ -354,15 +358,29 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+/* Keyboard and screen-reader access */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:12px;left:12px;z-index:200;padding:12px 18px;border-radius:8px;background:#eef3ff;color:#070d1f;font-weight:700;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:3px solid #7cc6ff;outline-offset:4px}
+main:focus{outline:none}
+main,[id],a,button,input,textarea,summary{scroll-margin-top:96px}
+.rv:focus-within,.rv-l:focus-within,.rv-r:focus-within{opacity:1;transform:none}
+.nav-toggle{order:1;min-width:44px;min-height:44px}
+@media(max-width:900px){.nav-links{visibility:hidden}header.open .nav-links{visibility:visible;max-height:calc(100dvh - 74px);overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.rv-l,.rv-r{opacity:1;transform:none}}
 </style>
+<noscript><style>.rv,.rv-l,.rv-r{opacity:1;transform:none}@media(max-width:900px){.nav{height:auto;min-height:74px;flex-wrap:wrap}.nav nav{width:100%}.nav-links{position:static;visibility:visible;opacity:1;transform:none;pointer-events:auto}.nav-toggle{display:none}}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="field"></div><div class="grid-lines"></div>
 
 <header id="hdr">
   <div class="wrap nav">
     <a href="/"><img class="logo-img" src="static/img/jentix-lockup-reversed.png" alt="Jentix"></a>
-    <nav aria-label="Main navigation"><ul class="nav-links">
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-navigation">&#9776;</button>
+    <nav id="primary-navigation" aria-label="Main navigation"><ul class="nav-links">
       <li><a href="/features.html">Features</a></li>
       <li><a href="/about.html">About</a></li>
       <li><a href="/#duty-of-care">Duty of care</a></li>
@@ -370,11 +388,10 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
       <li><a href="/#faq">FAQ</a></li>
       <li><a href="/#contact" class="btn btn-primary">Book a demo</a></li>
     </ul></nav>
-    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -393,17 +410,17 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
     </div>
     <div class="viz">
       <div class="viz-head"><span class="kicker">live</span><span class="viz-dot"></span></div>
-      <canvas id="heroGlobe" class="globe-cv" aria-label="Rotating globe of travel activity: flight routes drawing between cities, with advisory pulses"></canvas>
+      <canvas id="heroGlobe" class="globe-cv" aria-hidden="true"></canvas>
       <div class="viz-foot">
-        <div class="chip"><div class="n" data-count="40" data-suffix="+">0</div><div class="l">built-in reports</div></div>
-        <div class="chip"><div class="n" data-count="226">0</div><div class="l">countries watched</div></div>
-        <div class="chip"><div class="n" data-count="3">0</div><div class="l">official risk sources</div></div>
+        <div class="chip"><span class="sr-only">40+</span><div class="n" aria-hidden="true" data-count="40" data-suffix="+">40+</div><div class="l">built-in reports</div></div>
+        <div class="chip"><span class="sr-only">226</span><div class="n" aria-hidden="true" data-count="226">226</div><div class="l">countries watched</div></div>
+        <div class="chip"><span class="sr-only">3</span><div class="n" aria-hidden="true" data-count="3">3</div><div class="l">official risk sources</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="strip"><div class="strip-inner" id="strip">
+<div class="strip" aria-hidden="true"><div class="strip-inner" id="strip">
   <span>Flights <b>/</b> Hotels <b>/</b> Rail <b>/</b> Car <b>/</b> Transfers</span>
   <span>Consultant &amp; team performance</span><span>Duty of care alerts</span>
   <span>Consultant targets</span><span>CO2 on every booking</span>
@@ -423,16 +440,27 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
     </div>
     <div class="product-grid">
       <article class="product-card">
-        <button type="button" data-product-view="overview" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Enlarge the travel overview screenshot">
-          <div class="product-shot overview"><img src="/static/img/product/client-overview.png" width="2974" height="1480" loading="lazy" decoding="async" alt="Jentix travel overview showing total spend, traveller numbers, carbon emissions, spend by travel type and upcoming travel, using demonstration data."></div>
+        <button type="button" data-product-view="overview" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Understand the travel behind the numbers. View screenshot: travel overview.">
+          <span class="product-shot overview"><img src="/static/img/product/client-overview.png" width="2974" height="1480" loading="lazy" decoding="async" alt="Jentix travel overview showing total spend, traveller numbers, carbon emissions, spend by travel type and upcoming travel, using demonstration data."></span>
           <span class="product-copy"><strong>Understand the travel behind the numbers.</strong><span>See travel spend, traveller numbers, carbon emissions and upcoming trips in one clear overview.</span><span class="product-open">View screenshot &nearr;</span></span>
         </button>
+        <details class="product-description"><summary>Read the overview screenshot description</summary><div id="overview-description">
+          <p>This demonstration dashboard brings travel spend, traveller numbers, carbon emissions and future bookings together. Filters on the left narrow the report by travel type and booking references.</p>
+          <p>The headline figures are &pound;341,804 in travel spend including VAT, 822 transactions, 113 travellers and 157.2 tonnes of carbon dioxide equivalent. Online bookings account for 32.9% and offline bookings for 67.1%.</p>
+          <p>The stacked chart compares weekly spend across flights, hotels, car hire, rail, other travel and transfers. Flights and hotels make up most of the spend. The carbon chart shows flights at 88.2% of emissions, hotels at 9.9%, car hire at 1.4%, rail at 0.4% and transfers at 0.1%.</p>
+          <p>Future travel totals &pound;19,877 across 34 bookings in the next 12 months: &pound;8,552 in the next 30 days, &pound;5,087 in days 31 to 90 and &pound;6,238 in days 91 to 365. All names and figures are demonstration data.</p>
+        </div></details>
       </article>
       <article class="product-card">
-        <button type="button" data-product-view="duty" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Enlarge the duty-of-care screenshot">
-          <div class="product-shot duty"><img src="/static/img/product/client-duty-of-care.png" width="1482" height="746" loading="lazy" decoding="async" alt="Jentix duty-of-care world map showing 46 travellers across 13 countries, upcoming arrivals and travel advisory levels, using demonstration data."></div>
+        <button type="button" data-product-view="duty" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Know where your travellers are. View screenshot: duty of care.">
+          <span class="product-shot duty"><img src="/static/img/product/client-duty-of-care.png" width="1482" height="746" loading="lazy" decoding="async" alt="Jentix duty-of-care world map showing 46 travellers across 13 countries, upcoming arrivals and travel advisory levels, using demonstration data."></span>
           <span class="product-copy"><strong>Know where your travellers are.</strong><span>See current trips and upcoming arrivals alongside official travel advisories and disaster alerts.</span><span class="product-open">View screenshot &nearr;</span></span>
         </button>
+        <details class="product-description"><summary>Read the map screenshot description</summary><div id="duty-description">
+          <p>This demonstration duty-of-care dashboard shows 46 travellers on trips now, 15 arriving in the next 14 days and 13 countries with travellers.</p>
+          <p>The world map places traveller markers across North America, Europe and the United Arab Emirates. Each marker gives the current traveller count, with a plus sign for upcoming arrivals. Country shading distinguishes severe warnings, warnings, advisory notes and places with no current signal; a labelled legend explains the colours.</p>
+          <p>The dashboard identifies UK FCDO, US State Department and GDACS as its advisory sources and shows when they were last refreshed. This is a demonstration snapshot, not current travel advice or live traveller locations.</p>
+        </div></details>
       </article>
     </div>
     <p class="product-caption">Screenshots from Jentix using demonstration data. Names and figures are examples.</p>
@@ -443,6 +471,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title" aria-describedby="product-dialog-note">
   <div class="product-dialog-head"><h2 id="product-dialog-title">Inside Jentix</h2><button type="button" id="product-dialog-close" autofocus>Close</button></div>
   <p class="product-caption" id="product-dialog-note">Demonstration data. Scroll across the image on smaller screens to explore the detail.</p>
+  <details class="product-dialog-description"><summary>Read the screenshot description</summary><p id="product-dialog-description"></p></details>
   <div class="product-scroll" tabindex="0" role="region" aria-label="Enlarged product screenshot"><div class="product-shot" id="product-dialog-shot"><img id="product-dialog-image" alt=""></div></div>
 </dialog>
 
@@ -481,7 +510,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
     <div class="panel rv-r">
       <div class="panel-row" style="border-bottom:0;padding-bottom:2px"><span class="mono kicker" style="color:var(--muted)">DUTY OF CARE &middot; live</span><span class="viz-dot"></span></div>
       <div class="map-wrap">
-        <canvas id="riskMap" class="map-cv" aria-label="World map showing travel advisories and traveller locations"></canvas>
+        <canvas id="riskMap" class="map-cv" role="img" aria-label="Illustrative world map with example advisory markers in Turkey, the Philippines and Chile. Example traveller counts are given below."></canvas>
         <div class="risk-alert" id="riskAlert"><span class="ra-dot"></span><span>Advisory raised &middot; <b>12 travellers</b> in-country &middot; <b>3</b> arriving this week</span></div>
       </div>
       <div class="map-legend">
@@ -491,9 +520,9 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
         <span class="map-src">FCDO &middot; US State Dept &middot; GDACS</span>
       </div>
       <div class="viz-foot" style="margin-top:12px">
-        <div class="chip"><div class="n" data-count="34">0</div><div class="l">travellers in-country now</div></div>
-        <div class="chip"><div class="n" data-count="11">0</div><div class="l">arriving within 14 days</div></div>
-        <div class="chip"><div class="n" data-count="6">0</div><div class="l">countries flagged</div></div>
+        <div class="chip"><span class="sr-only">34</span><div class="n" aria-hidden="true" data-count="34">34</div><div class="l">travellers in-country now</div></div>
+        <div class="chip"><span class="sr-only">11</span><div class="n" aria-hidden="true" data-count="11">11</div><div class="l">arriving within 14 days</div></div>
+        <div class="chip"><span class="sr-only">6</span><div class="n" aria-hidden="true" data-count="6">6</div><div class="l">countries flagged</div></div>
       </div>
     </div>
   </div>
@@ -511,7 +540,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
         <li class="tg-rung" data-t="80"><span>80% milestone</span><span class="v">On track</span></li>
       </ul>
       <label class="tg-slider">Progress so far &middot; <span class="v2" id="tgVal">96%</span>
-        <input type="range" id="tgSlider" min="40" max="140" step="1" value="96" aria-label="Target progress so far, as a percentage">
+        <input type="range" id="tgSlider" min="40" max="140" step="1" value="96" aria-label="Progress so far, as a percentage" aria-valuetext="96 percent. 4 percent more to reach the core target.">
       </label>
       <div class="tg-delta" id="tgDelta"></div>
       <div class="tg-note">An illustrative scheme - milestones, thresholds and target structures are all configurable.</div>
@@ -599,7 +628,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
     <div class="contact-grid">
       <div class="rv-l">
         <span class="kicker">Book a demo</span>
-        <h2 class="contact-h">See Jentix on data like yours.</h2>
+        <h2 class="contact-h" id="contact-title">See Jentix on data like yours.</h2>
         <p class="contact-sub">Tell us about your TMC and what you want to improve. We'll get in touch to arrange your 30-minute walkthrough.</p>
         <p class="contact-email"><span>Email <a href="mailto:sales@jentix.co.uk"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>sales@jentix.co.uk</a></span><span>Call <a href="tel:+442038863661"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+44 20 3886 3661</a></span></p>
         <ol class="demo-next">
@@ -608,7 +637,9 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
           <li><strong>See the platform in action.</strong> A focused walkthrough using demonstration data.</li>
         </ol>
       </div>
-      <form class="contact-form rv-r" id="contact-form" data-clarity-mask="true">
+      <div class="rv-r">
+      <form class="contact-form" id="contact-form" data-clarity-mask="true" aria-labelledby="contact-title" aria-describedby="contact-instructions">
+        <p class="form-help" id="contact-instructions">Name, work email, company and message are required. Phone and role are optional.</p>
         <div class="form-row">
           <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Jane Smith" required></label>
           <label>Work email<input type="email" name="email" autocomplete="email" maxlength="100" placeholder="you@company.com" required></label>
@@ -619,13 +650,15 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
         </div>
         <label><span>Role <span class="field-optional">(optional)</span></span><input type="text" name="role" autocomplete="organization-title" maxlength="100" placeholder="Head of Operations, Director..."></label>
         <label>What would you like Jentix to help with?<textarea name="message" rows="4" maxlength="4000" placeholder="A short description of your set up and what you want to improve." required></textarea></label>
+        <p class="form-help">Complete the anti-spam check before sending. If you cannot use the check, <a href="mailto:sales@jentix.co.uk">email your enquiry to sales@jentix.co.uk</a>.</p>
         <div class="g-recaptcha" data-sitekey="6LdT_RssAAAAAEy-JVvifaQwlJfjkhZ-QhcHk9XC" data-theme="dark" data-size="compact"></div>
         <label hidden aria-hidden="true">Leave this field empty<input type="text" name="aG9uZXlwb3Q" tabindex="-1" autocomplete="off"></label>
         <p class="form-help">We'll use your details to respond to your enquiry and keep a copy in our CRM. Please don't include traveller details or booking references. <a href="/privacy.html#s3">Privacy policy</a>.</p>
         <button type="submit" class="btn btn-primary btn-full" disabled>Request a demo</button>
         <noscript><p>Please enable JavaScript to use this form, or email <a href="mailto:sales@jentix.co.uk">sales@jentix.co.uk</a>.</p></noscript>
-        <p class="form-note" id="form-note" role="status" aria-live="polite" aria-atomic="true"></p>
       </form>
+      <p class="form-note" id="form-note" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -654,18 +687,18 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 <script>
 // icon injection (keeps markup tidy)
 var ICONS={
- IC_LAYERS:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
- IC_CHART:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 16v-5M13 16V8M18 16v-3"/></svg>',
- IC_TRUCK:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7M6.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>',
- IC_SHIELD:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
- IC_REPORT:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6zM14 3v4h4"/><path d="M9 13h6M9 16h6"/></svg>',
- IC_GLOBE:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18-3.2-3.6-3.2-14.4 0-18z"/></svg>',
- IC_TARGET:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
- IC_LINK:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1.5 1.5"/><path d="M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1.5-1.5"/></svg>',
- IC_EXPORT:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V4M8 8l4-4 4 4M5 15v4h14v-4"/></svg>',
- IC_LEAF:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21c0-8 5-13 15-14 0 10-5 15-13 15M8 18c1-5 4-9 9-11"/></svg>',
- IC_LOCK:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
- TICK:'<svg viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" style="width:18px;height:18px;flex:0 0 auto"><path d="M5 12l4 4L19 6"/></svg>'
+ IC_LAYERS:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+ IC_CHART:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 16v-5M13 16V8M18 16v-3"/></svg>',
+ IC_TRUCK:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7M6.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>',
+ IC_SHIELD:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+ IC_REPORT:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6zM14 3v4h4"/><path d="M9 13h6M9 16h6"/></svg>',
+ IC_GLOBE:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18-3.2-3.6-3.2-14.4 0-18z"/></svg>',
+ IC_TARGET:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
+ IC_LINK:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1.5 1.5"/><path d="M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1.5-1.5"/></svg>',
+ IC_EXPORT:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V4M8 8l4-4 4 4M5 15v4h14v-4"/></svg>',
+ IC_LEAF:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21c0-8 5-13 15-14 0 10-5 15-13 15M8 18c1-5 4-9 9-11"/></svg>',
+ IC_LOCK:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+ TICK:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" style="width:18px;height:18px;flex:0 0 auto"><path d="M5 12l4 4L19 6"/></svg>'
 };
 // inject icons only into their host elements (NOT a whole-body rewrite, which
 // would wipe the reCAPTCHA widget + form listeners)
@@ -676,9 +709,22 @@ var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // nav scrolled
 addEventListener('scroll',function(){document.getElementById('hdr').classList.toggle('scrolled',scrollY>20)});
 // mobile menu: hamburger opens/closes the nav; tapping a link closes it
-(function(){var h=document.getElementById('hdr'),t=document.querySelector('.nav-toggle');
- if(t)t.addEventListener('click',function(){h.classList.toggle('open')});
- document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open')})});})();
+(function(){
+ var h=document.getElementById('hdr'),t=document.querySelector('.nav-toggle');
+ var nav=document.getElementById('primary-navigation'),mobile=window.matchMedia('(max-width:900px)');
+ if(!h||!t||!nav)return;
+ function setOpen(open,restore){
+  h.classList.toggle('open',open);t.setAttribute('aria-expanded',String(open));
+  if(restore)t.focus();
+ }
+ t.addEventListener('click',function(){setOpen(t.getAttribute('aria-expanded')!=='true')});
+ h.addEventListener('keydown',function(event){if(event.key==='Escape'&&h.classList.contains('open')){setOpen(false,true)}});
+ h.addEventListener('focusout',function(event){if(!h.contains(event.relatedTarget))setOpen(false)});
+ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+ mobile.addEventListener('change',function(){
+  if(mobile.matches&&nav.contains(document.activeElement))setOpen(false,true);else setOpen(false);
+ });
+})();
 
 // reveal + counters + bars
 function countUp(el){var t=parseFloat(el.dataset.count),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',arrow=el.dataset.arrow,dec=(t%1!==0)?1:0,s=null;
@@ -810,7 +856,8 @@ var MAP_MARKS={"TR":[600,136.3],"PH":[843.9,240.9],"CL":[300.3,443]};
   out.textContent=v+'%';lab.textContent=v+'%';
   document.querySelectorAll('.tg-rung').forEach(function(r){var th=+r.dataset.t;
    r.classList.toggle('hit',v>=th);r.classList.toggle('next',!!next&&th===next[0])});
-  del.textContent=next?(next[0]-v)+'% more to reach the '+next[1]:'Stretch target reached';}
+  del.textContent=next?(next[0]-v)+'% more to reach the '+next[1]:'Stretch target reached';
+  s.setAttribute('aria-valuetext',v+' percent. '+(next?(next[0]-v)+' percent more to reach the '+next[1]+'.':'Stretch target reached.'));}
  s.addEventListener('input',upd);upd();})();
 
 // Product screenshots: user-controlled, with native modal keyboard/focus handling.
@@ -826,6 +873,7 @@ var MAP_MARKS={"TR":[600,136.3],"PH":[843.9,240.9],"CL":[300.3,443]};
    image.src=source.getAttribute('src');image.alt=source.alt;
    image.width=source.width;image.height=source.height;
    title.textContent=kind==='overview'?'Travel overview':'Duty of care';
+   document.getElementById('product-dialog-description').textContent=document.getElementById(kind+'-description').textContent.trim();
    dialog.showModal();dialog.querySelector('.product-scroll').scrollLeft=0;
   });
  });
@@ -873,7 +921,7 @@ var MAP_MARKS={"TR":[600,136.3],"PH":[843.9,240.9],"CL":[300.3,443]};
   if(!window.grecaptcha||!window.grecaptcha.getResponse()){
    status('Please complete the anti-spam check before sending your request.',true);return;
   }
-  sending=true;button.disabled=true;button.textContent='Sending request...';form.setAttribute('aria-busy','true');status('',false);
+  sending=true;button.disabled=true;button.textContent='Sending request...';form.setAttribute('aria-busy','true');status('Sending your request...',false);
   // Snapshot the enquiry before starting either delivery, so both copies match.
   try{postForm=crmForm()}catch(error){ready();status('We could not prepare your request. Your details are still here. Please email sales@jentix.co.uk.',true);return;}
   var timer,notification=Promise.resolve().then(function(){
