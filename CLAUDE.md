@@ -96,6 +96,9 @@ not "fix" it.
     biographies and "Meet the founder" are fine, but do not frame sales or
     support as a one-person operation or promise a personal demo from Tyrone.
     Do not invent team sizes or staff roles.
+11. Use plain language such as "travel management companies" or "your team"
+    instead of "desks". Keep the founder introduction on About; product
+    walkthrough calls to action should lead to the demo enquiry form.
 
 ## Reference
 
