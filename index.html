@@ -147,9 +147,7 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 .hero{padding:84px 0 64px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(2.6rem,5.4vw,4.5rem);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:18px 0 0}
-.hero h1 .flip{color:var(--orange);display:inline-grid;justify-items:center;vertical-align:baseline}
-.hero h1 .flip>span{grid-area:1/1;opacity:0;transition:opacity .3s ease}
-.hero h1 .flip>span.on{opacity:1}
+.hero h1 .accent{color:var(--orange)}
 .hero p.sub{font-size:1.18rem;color:var(--muted);margin:22px 0 30px;max-width:36ch}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
 .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
@@ -177,6 +175,35 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 
 /* sections */
 .section{padding:92px 0}
+.product-preview{padding:72px 0}
+.product-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.product-intro h2{font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.1;margin:12px 0}
+.product-intro p{color:var(--muted);max-width:56ch}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.product-card{min-width:0;border:1px solid var(--line);border-radius:16px;background:rgba(14,28,60,.65);overflow:hidden}
+.product-card button{display:block;width:100%;padding:0;border:0;color:inherit;background:none;text-align:left;cursor:zoom-in;font:inherit}
+.product-shot{aspect-ratio:2/1;overflow:hidden;background:#f5f6fa}
+.product-shot img{display:block;width:100%;height:auto}
+/* Show the relevant report detail; retain the owner's original screenshots. */
+.product-shot.hotel img{margin-top:-13.84%}
+.product-shot.duty img{margin-top:-12.25%}
+.product-copy{display:block;padding:22px}
+.product-copy strong{display:block;font-size:1.1rem;margin-bottom:8px}
+.product-copy span{display:block;color:var(--muted);font-size:.94rem}
+.product-copy .product-open{margin-top:14px;color:var(--blue2);font-size:.84rem}
+.product-caption{color:var(--muted);font-size:.8rem;margin-top:18px}
+.product-dialog{margin:auto;width:min(1400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:22px;border:1px solid #344a76;border-radius:16px;background:var(--bg2);color:var(--ink)}
+.product-dialog::backdrop{background:rgba(3,7,18,.85)}
+.product-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.product-dialog h2{font-size:1.2rem}
+.product-dialog button{flex-shrink:0;min-height:44px;padding:10px 16px;border:1px solid var(--muted);border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.product-scroll{margin-top:18px;overflow:auto;border-radius:8px}
+.product-dialog .product-shot{width:max(100%,1000px)}
+.founder-note{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
+.founder-note p{color:var(--muted);max-width:62ch;font-size:.95rem}
+.founder-note strong{color:var(--ink)}
+.product-card button:focus-visible,.product-dialog button:focus-visible,.product-scroll:focus-visible{outline:2px solid var(--blue2);outline-offset:4px}
+@media(max-width:700px){.product-grid{grid-template-columns:minmax(0,1fr)}.product-intro,.founder-note{align-items:start;flex-direction:column}.product-dialog{padding:16px}}
 .sec-head{max-width:60ch;margin-bottom:46px}
 .sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.07;margin-top:12px}
 .sec-head p{color:var(--muted);font-size:1.12rem;margin-top:14px}
@@ -252,18 +279,26 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 .faq-item .faq-a{padding:0 22px 20px;color:var(--muted);font-size:.97rem;max-width:80ch}
 
 /* contact */
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.contact-grid>*{min-width:0}
 .contact-h{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:700;letter-spacing:-.02em;margin-top:12px;line-height:1.08}
 .contact-sub{color:var(--muted);font-size:1.1rem;margin-top:14px;max-width:42ch}
-.contact-email{color:var(--muted);margin-top:18px}.contact-email a{color:var(--blue2)}
+.contact-email{color:var(--muted);margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px}.contact-email a{color:var(--blue2);overflow-wrap:anywhere}
+.demo-next{margin-top:26px;padding-left:20px;color:var(--muted);font-size:.95rem}
+.demo-next li+li{margin-top:10px}
+.demo-next strong{color:var(--ink);font-weight:500}
 .contact-form{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(16,28,60,.7),rgba(9,17,40,.7));padding:28px;display:grid;gap:16px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .contact-form label{display:flex;flex-direction:column;gap:7px;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.contact-form input,.contact-form textarea{font-family:var(--display);background:rgba(7,13,31,.6);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font-size:.95rem;font-weight:400;text-transform:none;letter-spacing:normal;width:100%}
+.contact-form input,.contact-form textarea{min-width:0;font-family:var(--display);background:rgba(7,13,31,.6);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font-size:1rem;font-weight:400;text-transform:none;letter-spacing:normal;width:100%}
 .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(58,160,255,.18)}
 .contact-form textarea{resize:vertical;min-height:120px}
+.contact-form [hidden]{display:none!important}
 .btn-full{width:100%;justify-content:center}
 .form-note{font-size:.92rem;min-height:1.2em;margin:0;color:var(--blue2)}
+.form-help{font-size:.82rem;color:var(--muted);margin:0;line-height:1.6}
+.form-help a{color:var(--blue2);text-decoration:underline;text-underline-offset:3px}
+.field-optional{font-weight:400;text-transform:none;letter-spacing:normal}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12,28,.6)}
@@ -300,8 +335,8 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
 .cards .card.rv.in{transform:none}
 
 @media(max-width:900px){
-  .hero-grid,.show,.foot,.contact-grid{grid-template-columns:1fr}
-  .form-row{grid-template-columns:1fr}
+  .hero-grid,.show,.foot,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .form-row{grid-template-columns:minmax(0,1fr)}
   .cards{grid-template-columns:1fr 1fr}
   .faq{grid-template-columns:1fr}
   .hero p.sub{max-width:none}
@@ -315,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
   .nav-links a{display:block;padding:13px 0;font-size:1.02rem}
   .nav-links a.btn-primary{display:inline-flex;margin-top:10px}
 }
-@media(max-width:560px){.cards{grid-template-columns:1fr}.map-src{margin-left:0;width:100%}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.map-src{margin-left:0;width:100%}.contact-form{padding:20px}.contact-email{flex-direction:column}.hero{padding-top:48px}}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
@@ -345,11 +380,11 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
   <div class="wrap hero-grid">
     <div>
       <span class="kicker">Travel intelligence for TMCs</span>
-      <h1>Every booking.<br>One <span class="flip" id="flip"><span class="on">living</span><span>single</span><span>honest</span><span>clear</span></span> record.</h1>
-      <p class="sub">Jentix turns every flight, hotel, rail and car booking into one clear, living view of how your travel business performs, what it emits and where your travellers are - and lets your clients see their own.</p>
+      <h1>Travel analytics.<br><span class="accent">Client reporting.</span><br>Built for TMCs.</h1>
+      <p class="sub">Turn your bookings into clear performance reports, carbon insights and duty-of-care information. Give every client a branded portal to explore their own travel.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-primary">Book a demo &rarr;</a>
-        <a href="#features" class="btn btn-ghost">See the platform</a>
+        <a href="#product-preview" class="btn btn-ghost">See the platform</a>
       </div>
       <div class="hero-tags">
         <span class="tag"><b>12</b> booking types &rarr; <b>1</b> record</span>
@@ -379,6 +414,38 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
   <span>Consultant targets</span><span>CO2 on every booking</span>
   <span>Supplier drill-downs</span><span>Self-serve client reporting</span><span>Branded for your business</span>
 </div></div>
+
+<section class="product-preview" id="product-preview" aria-labelledby="product-title">
+  <div class="wrap">
+    <div class="product-intro">
+      <div><span class="kicker">Inside Jentix</span><h2 id="product-title">See what your clients can see.</h2>
+        <p>A closer look at the client portal: clear travel reporting and duty-of-care information, in one place.</p></div>
+      <a href="#contact" class="btn btn-ghost">Walk through it with us &rarr;</a>
+    </div>
+    <div class="product-grid">
+      <article class="product-card">
+        <button type="button" data-product-view="hotel" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Enlarge the hotel reporting screenshot">
+          <div class="product-shot hotel"><img src="/static/img/product/client-hotel-reporting.png" width="1460" height="932" loading="lazy" decoding="async" alt="Jentix hotel reporting with spend, stays, room nights, average rates and a monthly spend chart, using demonstration data."></div>
+          <span class="product-copy"><strong>Understand the travel behind the numbers.</strong><span>Explore hotel spend over time, room nights, average rates and the hotel chains your clients use.</span><span class="product-open">View screenshot &nearr;</span></span>
+        </button>
+      </article>
+      <article class="product-card">
+        <button type="button" data-product-view="duty" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Enlarge the duty-of-care screenshot">
+          <div class="product-shot duty"><img src="/static/img/product/client-duty-of-care.png" width="1469" height="927" loading="lazy" decoding="async" alt="Jentix duty-of-care map showing traveller counts, upcoming arrivals and official advisory sources, using demonstration data."></div>
+          <span class="product-copy"><strong>Know where your travellers are.</strong><span>See current trips and upcoming arrivals alongside official travel advisories and disaster alerts.</span><span class="product-open">View screenshot &nearr;</span></span>
+        </button>
+      </article>
+    </div>
+    <p class="product-caption">Screenshots from Jentix using demonstration data. Names and figures are examples.</p>
+    <div class="founder-note"><p><strong>A walkthrough with the person who built it.</strong> Tyrone Francis, Jentix's founder, will show you the platform and answer your team's questions.</p><a class="btn btn-ghost" href="/about.html">Meet the founder &rarr;</a></div>
+  </div>
+</section>
+
+<dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title" aria-describedby="product-dialog-note">
+  <div class="product-dialog-head"><h2 id="product-dialog-title">Inside Jentix</h2><button type="button" id="product-dialog-close" autofocus>Close</button></div>
+  <p class="product-caption" id="product-dialog-note">Demonstration data. Scroll across the image on smaller screens to explore the detail.</p>
+  <div class="product-scroll" tabindex="0" role="region" aria-label="Enlarged product screenshot"><div class="product-shot" id="product-dialog-shot"><img id="product-dialog-image" alt=""></div></div>
+</dialog>
 
 <section class="section" id="features">
   <div class="wrap">
@@ -534,23 +601,31 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px;background:rgba(7,12
       <div class="rv-l">
         <span class="kicker">Book a demo</span>
         <h2 class="contact-h">See Jentix on data like yours.</h2>
-        <p class="contact-sub">Tell us a little about your TMC and how you track performance today. We'll arrange a short call and a walkthrough of the platform.</p>
-        <p class="contact-email">Or email <a href="mailto:sales@jentix.co.uk"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>sales@jentix.co.uk</a> or call <a href="tel:+442038863661"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+44 20 3886 3661</a></p>
+        <p class="contact-sub">Tell us about your TMC and what you want to improve. We'll get in touch to arrange your 30-minute walkthrough.</p>
+        <p class="contact-email"><span>Email <a href="mailto:sales@jentix.co.uk"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>sales@jentix.co.uk</a></span><span>Call <a href="tel:+442038863661"><svg aria-hidden="true" style="width:.92em;height:.92em;vertical-align:-.1em;margin-right:.38em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+44 20 3886 3661</a></span></p>
+        <ol class="demo-next">
+          <li><strong>Tell us what matters to your team.</strong> Reporting, client visibility, carbon or duty of care.</li>
+          <li><strong>We'll arrange a time with you.</strong> We'll reply to the email address you provide.</li>
+          <li><strong>See the platform in action.</strong> A focused walkthrough using demonstration data.</li>
+        </ol>
       </div>
       <form class="contact-form rv-r" id="contact-form" data-clarity-mask="true">
         <div class="form-row">
-          <label>Your name<input type="text" name="name" placeholder="Jane Smith" required></label>
-          <label>Work email<input type="email" name="email" placeholder="you@company.com" required></label>
+          <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Jane Smith" required></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" maxlength="100" placeholder="you@company.com" required></label>
         </div>
         <div class="form-row">
-          <label>Company<input type="text" name="company" placeholder="Your TMC" required></label>
-          <label>Contact number<input type="tel" name="phone" placeholder="+44 7700 900000" required></label>
+          <label>Company<input type="text" name="company" autocomplete="organization" maxlength="200" placeholder="Your TMC" required></label>
+          <label><span>Contact number <span class="field-optional">(optional)</span></span><input type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder="+44 7700 900000"></label>
         </div>
-        <label>Role<input type="text" name="role" placeholder="Head of Operations, Director..." required></label>
-        <label>What would you like Jentix to help with?<textarea name="message" rows="4" placeholder="A short description of your set up and what you want to improve." required></textarea></label>
-        <div class="g-recaptcha" data-sitekey="6LdT_RssAAAAAEy-JVvifaQwlJfjkhZ-QhcHk9XC" data-theme="dark"></div>
-        <button type="submit" class="btn btn-primary btn-full">Send message</button>
-        <p class="form-note" id="form-note"></p>
+        <label><span>Role <span class="field-optional">(optional)</span></span><input type="text" name="role" autocomplete="organization-title" maxlength="100" placeholder="Head of Operations, Director..."></label>
+        <label>What would you like Jentix to help with?<textarea name="message" rows="4" maxlength="4000" placeholder="A short description of your set up and what you want to improve." required></textarea></label>
+        <div class="g-recaptcha" data-sitekey="6LdT_RssAAAAAEy-JVvifaQwlJfjkhZ-QhcHk9XC" data-theme="dark" data-size="compact"></div>
+        <label hidden aria-hidden="true">Leave this field empty<input type="text" name="aG9uZXlwb3Q" tabindex="-1" autocomplete="off"></label>
+        <p class="form-help">We'll use your details to respond to your enquiry and keep a copy in our CRM. Please don't include traveller details or booking references. <a href="/privacy.html#s3">Privacy policy</a>.</p>
+        <button type="submit" class="btn btn-primary btn-full" disabled>Request a demo</button>
+        <noscript><p>Please enable JavaScript to use this form, or email <a href="mailto:sales@jentix.co.uk">sales@jentix.co.uk</a>.</p></noscript>
+        <p class="form-note" id="form-note" role="status" aria-live="polite" aria-atomic="true"></p>
       </form>
     </div>
   </div>
@@ -605,9 +680,7 @@ addEventListener('scroll',function(){document.getElementById('hdr').classList.to
 (function(){var h=document.getElementById('hdr'),t=document.querySelector('.nav-toggle');
  if(t)t.addEventListener('click',function(){h.classList.toggle('open')});
  document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open')})});})();
-// flip word
-(function(){if(rm)return;var box=document.getElementById('flip'),w=box.children,i=0;
- setInterval(function(){w[i].classList.remove('on');i=(i+1)%w.length;w[i].classList.add('on')},2200)})();
+
 // reveal + counters + bars
 function countUp(el){var t=parseFloat(el.dataset.count),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',arrow=el.dataset.arrow,dec=(t%1!==0)?1:0,s=null;
  function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1100,1),v=(t*p).toFixed(dec);el.innerHTML=pre+v+suf+(arrow?' &rarr; 1':'');if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
@@ -741,16 +814,84 @@ var MAP_MARKS={"TR":[600,136.3],"PH":[843.9,240.9],"CL":[300.3,443]};
   del.textContent=next?(next[0]-v)+'% more to reach the '+next[1]:'Stretch target reached';}
  s.addEventListener('input',upd);upd();})();
 
-// contact form via EmailJS (preserved from the previous site)
-if(window.emailjs){emailjs.init('OlYiaTtacsyZJBGuy');}
-(function(){var cf=document.getElementById('contact-form');if(!cf)return;
- cf.addEventListener('submit',function(e){e.preventDefault();
-  var btn=cf.querySelector('button[type="submit"]'),note=document.getElementById('form-note');
-  btn.disabled=true;btn.textContent='Sending...';note.textContent='';
-  emailjs.sendForm('service_f71as1r','template_xdidmsf',cf)
-   .then(function(){note.textContent='Thanks! We will be in touch soon.';note.style.color='var(--blue2)';cf.reset();if(window.grecaptcha)try{grecaptcha.reset()}catch(x){}})
-   .catch(function(err){note.textContent='Something went wrong - please try again, or email sales@jentix.co.uk.';note.style.color='var(--orange)';console.error('EmailJS error:',err);})
-   .finally(function(){btn.disabled=false;btn.textContent='Send message';});});})();
+// Product screenshots: user-controlled, with native modal keyboard/focus handling.
+(function(){
+ var dialog=document.getElementById('product-dialog');
+ if(!dialog||typeof dialog.showModal!=='function')return;
+ var shot=document.getElementById('product-dialog-shot'),image=document.getElementById('product-dialog-image');
+ var title=document.getElementById('product-dialog-title');
+ document.querySelectorAll('[data-product-view]').forEach(function(button){
+  button.addEventListener('click',function(){
+   var source=button.querySelector('img'),kind=button.getAttribute('data-product-view');
+   shot.className='product-shot '+kind;
+   image.src=source.getAttribute('src');image.alt=source.alt;
+   image.width=source.width;image.height=source.height;
+   title.textContent=kind==='hotel'?'Hotel reporting':'Duty of care';
+   dialog.showModal();dialog.querySelector('.product-scroll').scrollLeft=0;
+  });
+ });
+ document.getElementById('product-dialog-close').addEventListener('click',function(){dialog.close()});
+})();
+
+</script>
+<script id="contact-delivery">
+// Email is a notification; the Zoho webform retains the enquiry independently.
+// Native POST follows Zoho's redirect. Never treat an opaque fetch as a saved lead.
+(function(){
+ var form=document.getElementById('contact-form');if(!form)return;
+ var button=form.querySelector('button[type="submit"]'),note=document.getElementById('form-note'),sending=false;
+ var postForm=null;
+ try{if(window.emailjs)window.emailjs.init('OlYiaTtacsyZJBGuy')}catch(error){}
+ button.disabled=false;
+ function status(message,error){note.textContent=message;note.style.color=error?'var(--orange)':'var(--blue2)'}
+ function ready(){
+  sending=false;button.disabled=false;button.textContent='Request a demo';form.removeAttribute('aria-busy');
+  if(window.grecaptcha)try{window.grecaptcha.reset()}catch(error){}
+ }
+ function crmForm(){
+  var values=new FormData(form),payload={
+   // Public embed identifiers generated by Zoho; these are not CRM API credentials.
+   xnQsjsdp:'e49ff0eaede0a98e7b1c158c1193b77b8df2f530fb6ee5c2a6d6e19064f1419f',
+   xmIwtLD:'f7280f34a311a008dc67fb1296783de8120d14134ee9023c32427189210ef39f9f526c0e2bac69f87a44e153187642e6',
+   actionType:'TGVhZHM=',returnURL:'https://jentix.io/thanks.html',zc_gad:'',aG9uZXlwb3Q:values.get('aG9uZXlwb3Q')||'',
+   'Last Name':values.get('name').trim(),Email:values.get('email').trim(),Company:values.get('company').trim(),
+   Phone:values.get('phone').trim(),Designation:values.get('role').trim(),Description:values.get('message').trim()
+  };
+  // Keep full names intact, including single names; Zoho requires its Last Name field.
+  var target=document.createElement('form');target.method='POST';target.action='https://crm.zoho.eu/crm/WebToLeadForm';
+  target.acceptCharset='UTF-8';target.hidden=true;target.setAttribute('data-clarity-mask','true');
+  Object.keys(payload).forEach(function(name){var input=document.createElement('input');input.type='hidden';input.name=name;input.value=payload[name];target.appendChild(input)});
+  document.body.appendChild(target);return target;
+ }
+ form.addEventListener('submit',function(event){
+  event.preventDefault();if(sending)return;
+  if(!form.reportValidity())return;
+  var fields=new FormData(form);
+  if(fields.get('aG9uZXlwb3Q')){status('We could not send your request. Please email sales@jentix.co.uk.',true);return;}
+  if(['name','email','company','message'].some(function(name){return !fields.get(name).trim()})){
+   status('Please complete your name, email, company and message.',true);return;
+  }
+  if(!window.grecaptcha||!window.grecaptcha.getResponse()){
+   status('Please complete the anti-spam check before sending your request.',true);return;
+  }
+  sending=true;button.disabled=true;button.textContent='Sending request...';form.setAttribute('aria-busy','true');status('',false);
+  // Snapshot the enquiry before starting either delivery, so both copies match.
+  try{postForm=crmForm()}catch(error){ready();status('We could not prepare your request. Your details are still here. Please email sales@jentix.co.uk.',true);return;}
+  var timer,notification=Promise.resolve().then(function(){
+   if(window.emailjs)return window.emailjs.sendForm('service_f71as1r','template_xdidmsf',form);
+  }).catch(function(){});
+  // A missing SDK, rejected email or stalled mail service must not block CRM storage.
+  Promise.race([notification,new Promise(function(resolve){timer=setTimeout(resolve,5000)})]).then(function(){
+   clearTimeout(timer);status('Saving your request...',false);
+   try{HTMLFormElement.prototype.submit.call(postForm)}catch(error){
+    postForm.remove();postForm=null;ready();
+    status('We could not confirm that your request was saved. Your details are still here. Please email sales@jentix.co.uk.',true);
+   }
+  });
+ });
+ // Restore the form after Back, including a failed/offline Zoho navigation.
+ window.addEventListener('pageshow',function(event){if(event.persisted){if(postForm)postForm.remove();postForm=null;ready();status('',false)}});
+})();
 </script>
 <!-- Marketing website only: no Clarity request is made before consent. -->
 <section class="cookie-banner" id="cookieBanner" role="region" aria-labelledby="cookieTitle" hidden>
