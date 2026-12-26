@@ -176,38 +176,91 @@ header.scrolled{background:rgba(7,13,31,.9);border-bottom-color:var(--line)}
 
 /* sections */
 .section{padding:92px 0}
-.product-preview{padding:72px 0}
-.product-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
-.product-intro h2{font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.1;margin:12px 0}
-.product-intro p{color:var(--muted);max-width:56ch}
-.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.product-card{min-width:0;border:1px solid var(--line);border-radius:16px;background:rgba(14,28,60,.65);overflow:hidden}
-.product-card button{display:block;width:100%;padding:0;border:0;color:inherit;background:none;text-align:left;cursor:zoom-in;font:inherit}
-.product-shot{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;background:#f5f6fa}
+/* Client portal tour */
+.product-preview{padding:72px 0 36px}
+.product-layout{display:grid;grid-template-columns:minmax(285px,29%) minmax(0,1fr);gap:0 clamp(32px,4vw,86px);align-items:center}
+.product-intro{align-self:end}
+.product-intro h2{font-size:clamp(2rem,3.1vw,3.2rem);letter-spacing:-.025em;line-height:1.07;margin:12px 0 16px;max-width:16ch;text-wrap:balance}
+.product-intro p{color:var(--muted)}
+.product-pages{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:22px auto 0}
+.product-pages button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:rgba(10,20,48,.55);color:var(--ink);font:inherit;cursor:pointer;transition:.2s}
+.product-pages .ico{display:flex;color:var(--blue2)}
+.product-pages svg{width:19px;height:19px}
+.product-pages strong{display:block;font-size:.93rem}
+.product-pages small{display:none}
+.product-pages button:hover{border-color:var(--blue)}
+.product-pages button[aria-pressed=true]{background:linear-gradient(110deg,#172d55,#0d1c3d);border-color:#426293;box-shadow:inset 3px 0 var(--orange)}
+.product-pages button[aria-pressed=true] .ico{color:var(--orange2)}
+@media(min-width:901px){
+  .product-intro .product-pages{grid-template-columns:1fr;max-width:none;margin-top:26px}
+  .product-intro button{align-items:start;justify-content:start;gap:12px;padding:16px;text-align:left}
+  .product-intro svg{width:24px;height:24px}
+  .product-intro strong{font-size:1.06rem}
+  .product-intro small{display:block;margin-top:4px;line-height:1.45;font-size:.94rem;color:var(--muted)}
+}
+.product-demo{grid-row:2;align-self:start;justify-self:start;margin-top:26px}
+.product-tour{grid-column:2;grid-row:1/3;min-width:0;position:relative;isolation:isolate}
+.product-tour::before{content:"";position:absolute;inset:-12% -4% 0;z-index:-1;background:radial-gradient(ellipse,rgba(58,160,255,.23),transparent 70%);pointer-events:none}
+
+/* The bezel stays still while the pages scroll inside it. */
+.monitor{position:relative;padding:1.8% 1.4% 3.6%;border:1px solid #74829a;border-radius:clamp(10px,1.4vw,24px);
+  background:linear-gradient(120deg,#232b38,#090d16 32%,#101723 78%,#222b39);
+  box-shadow:inset 0 1px 1px #a4b2c5,inset 0 -2px 2px #364154,0 18px 44px #02071685}
+.monitor::before,.monitor::after{content:"";position:absolute;border-radius:50%}
+.monitor::before{width:.65%;aspect-ratio:1;top:1.6%;left:50%;transform:translate(-50%,-50%);background:#20304e;box-shadow:0 0 0 2px #030712,inset 0 1px 2px #091020}
+.monitor::after{width:.46%;aspect-ratio:1;right:3.5%;bottom:3%;background:#afe0ff;box-shadow:0 0 6px var(--blue)}
+.monitor-logo{position:absolute;width:7%;bottom:3.2%;left:50%;transform:translate(-50%,50%);opacity:.78}
+.product-screen{aspect-ratio:2/1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:4px;box-shadow:0 0 0 2px #050914}
+.product-screen::-webkit-scrollbar{display:none}
+.product-screen .product-shot{height:100%;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin:0}
+.product-shot{position:relative;aspect-ratio:2/1;overflow:hidden;background:#f5f6fa}
 .product-shot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top}
 /* Keep methodology vendor names out of the marketing presentation. */
 .product-shot.overview::after{content:"";position:absolute;left:30.2%;top:24.4%;width:18.7%;height:3.4%;background:#fff;pointer-events:none}
-.product-copy{display:block;padding:22px}
-.product-copy strong{display:block;font-size:1.1rem;margin-bottom:8px}
-.product-copy span{display:block;color:var(--muted);font-size:.94rem}
-.product-copy .product-open{margin-top:14px;color:var(--blue2);font-size:.84rem}
-.product-caption{color:var(--muted);font-size:.8rem;margin-top:18px}
-.product-description{padding:0 22px 22px;color:var(--muted);font-size:.94rem}
-.product-description summary{cursor:pointer;color:var(--blue2);padding:8px 0}
-.product-description p{margin-top:12px;line-height:1.65}
-.product-dialog-description{color:var(--muted);font-size:.94rem;line-height:1.65;margin-top:16px}
-.product-dialog{margin:auto;width:min(1400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:22px;border:1px solid #344a76;border-radius:16px;background:var(--bg2);color:var(--ink)}
+.monitor-stand{position:relative;align-self:start;aspect-ratio:3.2;grid-column:2;width:100%;z-index:-1;filter:drop-shadow(0 7px 6px #03071699)}
+.monitor-stand::before,.monitor-stand::after{content:"";position:absolute}
+.monitor-stand::before{inset:0 24% 7%;clip-path:polygon(10% 0,90% 0,95% 85%,100% 100%,0 100%,5% 85%);
+  background:linear-gradient(#090f1f,#414e64 36%,#8492a7 77%,#58637a 92%,#b2bed1)}
+.monitor-stand::after{inset:88% 0 0;border-radius:12% 12% 5px 5px;background:linear-gradient(90deg,#495669,#98a6b9 8%,#657287 45%,#8392aa 93%,#435064);box-shadow:inset 0 2px #b1bed2,inset 0 -2px #354156}
+.product-tools{display:grid;grid-template-columns:1fr 30% 1fr;align-items:center}
+.product-count{font:600 .86rem var(--mono);color:var(--muted);letter-spacing:.08em}
+.product-count b{color:var(--orange2)}
+.product-expand{justify-self:end;min-height:44px;padding:0 4px;background:none;color:var(--blue2);font:600 .94rem var(--display);border:none;cursor:zoom-in}
+.product-expand svg{width:17px;height:17px;vertical-align:-3px;margin-right:7px}
+.product-expand:hover{color:var(--ink)}
+.product-caption,.product-description,.product-dialog-description{color:var(--muted);font-size:.88rem}
+.product-caption{margin-top:16px}
+.product-notes{grid-column:2;text-align:center}
+@media(min-width:901px) and (max-width:1330px){
+  .product-tour{grid-row:1}
+  .product-notes{grid-row:2;align-self:start}
+}
+.product-description summary,.product-dialog-description summary{cursor:pointer;color:var(--blue2);padding:8px 0}
+.product-description p,.product-dialog-description p{margin-top:12px;line-height:1.65;text-align:left;font-size:.96rem}
+.product-dialog{margin:auto;width:min(1500px,calc(100vw - 32px),max(1046px,200dvh - 344px));max-height:calc(100dvh - 32px);padding:22px;border:1px solid #344a76;border-radius:16px;background:var(--bg2);color:var(--ink);overscroll-behavior:contain}
 .product-dialog::backdrop{background:rgba(3,7,18,.85)}
-.product-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.product-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .product-dialog h2{font-size:1.2rem}
-.product-dialog button{flex-shrink:0;min-height:44px;padding:10px 16px;border:1px solid var(--muted);border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
-.product-scroll{margin-top:18px;overflow:auto;border-radius:8px}
-.product-dialog .product-shot{width:max(100%,1000px)}
-.founder-note{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
-.founder-note p{color:var(--muted);max-width:62ch;font-size:.95rem}
-.founder-note strong{color:var(--ink)}
-.product-card button:focus-visible,.product-dialog button:focus-visible,.product-scroll:focus-visible{outline:2px solid var(--blue2);outline-offset:4px}
-@media(max-width:700px){.product-grid{grid-template-columns:minmax(0,1fr)}.product-intro,.founder-note{align-items:start;flex-direction:column}.product-dialog{padding:16px}}
+#product-dialog-close{flex-shrink:0;min-height:44px;padding:10px 16px;border:1px solid var(--muted);border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.product-dialog .product-caption{text-align:left;margin-top:10px}
+.product-scroll{margin-top:12px;overflow:auto;border-radius:8px}
+.product-scroll .product-shot{width:max(100%,1000px)}
+.product-dialog .product-pages{margin:0;width:min(48%,440px)}
+@media(max-width:760px){
+  .product-dialog-head{flex-wrap:wrap;gap:10px}
+  .product-dialog .product-pages{order:1;width:100%}
+}
+@media(max-width:900px){
+  .product-preview{padding:48px 0 16px}
+  .product-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .product-intro{text-align:center}
+  .product-intro h2{margin:10px auto 12px;max-width:none}
+  .product-tour,.product-notes{grid-area:auto}
+  .product-notes .product-caption{margin-top:0}
+  .product-demo{grid-row:auto;justify-self:center;margin:0}
+  .product-dialog{padding:14px}
+}
+@media(max-width:380px){.product-pages .ico{display:none}}
 .sec-head{max-width:60ch;margin-bottom:46px}
 .sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.07;margin-top:12px}
 .sec-head p{color:var(--muted);font-size:1.12rem;margin-top:14px}
@@ -433,47 +486,62 @@ main,[id],a,button,input,textarea,summary{scroll-margin-top:96px}
 </div></div>
 
 <section class="product-preview" id="product-preview" aria-labelledby="product-title">
-  <div class="wrap">
+  <div class="wrap product-layout">
     <div class="product-intro">
-      <div><span class="kicker">Inside Jentix</span><h2 id="product-title">See what your clients can see.</h2>
-        <p>A closer look at the client portal: clear travel reporting and duty-of-care information, in one place.</p></div>
-      <a href="#contact" class="btn btn-ghost">Walk through it with us &rarr;</a>
-    </div>
-    <div class="product-grid">
-      <article class="product-card">
-        <button type="button" data-product-view="overview" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Understand the travel behind the numbers. View screenshot: travel overview.">
-          <span class="product-shot overview"><img src="/static/img/product/client-overview.png" width="2974" height="1480" loading="lazy" decoding="async" alt="Jentix travel overview showing total spend, traveller numbers, carbon emissions, spend by travel type and upcoming travel, using demonstration data."></span>
-          <span class="product-copy"><strong>Understand the travel behind the numbers.</strong><span>See travel spend, traveller numbers, carbon emissions and upcoming trips in one clear overview.</span><span class="product-open">View screenshot &nearr;</span></span>
+      <span class="kicker">Inside Jentix</span>
+      <h2 id="product-title">See what your clients can see.</h2>
+      <p id="product-hint">Scroll inside the screen or choose a page to explore the client portal.</p>
+      <div class="product-pages" role="group" aria-label="Choose a portal page">
+        <button type="button" aria-pressed="true">
+          <span class="ico">{IC_CHART}</span>
+          <span><strong>Travel overview</strong><small>Check spend, traveller numbers, carbon emissions and upcoming trips.</small></span>
         </button>
-        <details class="product-description"><summary>Read the overview screenshot description</summary><div id="overview-description">
+        <button type="button" aria-pressed="false">
+          <span class="ico">{IC_GLOBE}</span>
+          <span><strong>Duty of care</strong><small>See current trips and upcoming arrivals alongside official travel advisories and disaster alerts.</small></span>
+        </button>
+      </div>
+      <noscript><style>.product-pages{display:none}</style></noscript>
+    </div>
+    <div class="product-tour">
+      <div class="monitor">
+        <div class="product-screen" tabindex="0" role="region" aria-label="Client portal screenshots" aria-describedby="product-hint">
+          <div class="product-shot overview"><img src="/static/img/product/client-overview.png" width="2974" height="1480" loading="lazy" decoding="async" alt="Jentix travel overview showing total spend, traveller numbers, carbon emissions, spend by travel type and upcoming travel, using demonstration data."></div>
+          <div class="product-shot duty"><img src="/static/img/product/client-duty-of-care.png" width="1482" height="746" loading="lazy" decoding="async" alt="Jentix duty-of-care world map showing 46 travellers across 13 countries, upcoming arrivals and travel advisory levels, using demonstration data."></div>
+        </div>
+        <img class="monitor-logo" src="/static/img/jentix-lockup-reversed.png" alt="">
+      </div>
+      <div class="product-tools">
+        <span class="product-count" role="status" aria-atomic="true"><span class="sr-only"></span><b></b><span></span></span>
+        <div class="monitor-stand" aria-hidden="true"></div>
+        <button type="button" class="product-expand" aria-haspopup="dialog" aria-controls="product-dialog" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>Enlarge
+        </button>
+      </div>
+    </div>
+    <div class="product-notes">
+      <p class="product-caption">Screenshots use demonstration data. Names and figures are examples.</p>
+      <details class="product-description"><summary>Read the travel overview description</summary><div>
           <p>This demonstration dashboard brings travel spend, traveller numbers, carbon emissions and future bookings together. Filters on the left narrow the report by travel type and booking references.</p>
           <p>The headline figures are &pound;341,804 in travel spend including VAT, 822 transactions, 113 travellers and 157.2 tonnes of carbon dioxide equivalent. Online bookings account for 32.9% and offline bookings for 67.1%.</p>
           <p>The stacked chart compares weekly spend across flights, hotels, car hire, rail, other travel and transfers. Flights and hotels make up most of the spend. The carbon chart shows flights at 88.2% of emissions, hotels at 9.9%, car hire at 1.4%, rail at 0.4% and transfers at 0.1%.</p>
           <p>Future travel totals &pound;19,877 across 34 bookings in the next 12 months: &pound;8,552 in the next 30 days, &pound;5,087 in days 31 to 90 and &pound;6,238 in days 91 to 365. All names and figures are demonstration data.</p>
         </div></details>
-      </article>
-      <article class="product-card">
-        <button type="button" data-product-view="duty" aria-haspopup="dialog" aria-controls="product-dialog" aria-label="Know where your travellers are. View screenshot: duty of care.">
-          <span class="product-shot duty"><img src="/static/img/product/client-duty-of-care.png" width="1482" height="746" loading="lazy" decoding="async" alt="Jentix duty-of-care world map showing 46 travellers across 13 countries, upcoming arrivals and travel advisory levels, using demonstration data."></span>
-          <span class="product-copy"><strong>Know where your travellers are.</strong><span>See current trips and upcoming arrivals alongside official travel advisories and disaster alerts.</span><span class="product-open">View screenshot &nearr;</span></span>
-        </button>
-        <details class="product-description"><summary>Read the map screenshot description</summary><div id="duty-description">
+      <details class="product-description"><summary>Read the duty of care description</summary><div>
           <p>This demonstration duty-of-care dashboard shows 46 travellers on trips now, 15 arriving in the next 14 days and 13 countries with travellers.</p>
           <p>The world map places traveller markers across North America, Europe and the United Arab Emirates. Each marker gives the current traveller count, with a plus sign for upcoming arrivals. Country shading distinguishes severe warnings, warnings, advisory notes and places with no current signal; a labelled legend explains the colours.</p>
           <p>The dashboard identifies UK FCDO, US State Department and GDACS as its advisory sources and shows when they were last refreshed. This is a demonstration snapshot, not current travel advice or live traveller locations.</p>
         </div></details>
-      </article>
     </div>
-    <p class="product-caption">Screenshots from Jentix using demonstration data. Names and figures are examples.</p>
-    <div class="founder-note"><p><strong>Have a walkthrough.</strong> We'll show you the platform and answer your team's questions.</p><a class="btn btn-ghost" href="#contact">Book a demo &rarr;</a></div>
+    <a class="btn btn-ghost product-demo" href="#contact">Book a demo &rarr;</a>
   </div>
 </section>
 
 <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title" aria-describedby="product-dialog-note">
-  <div class="product-dialog-head"><h2 id="product-dialog-title">Inside Jentix</h2><button type="button" id="product-dialog-close" autofocus>Close</button></div>
+  <div class="product-dialog-head"><h2 id="product-dialog-title">Client portal</h2><button type="button" id="product-dialog-close" autofocus>Close</button></div>
   <p class="product-caption" id="product-dialog-note">Demonstration data. Scroll across the image on smaller screens to explore the detail.</p>
-  <details class="product-dialog-description"><summary>Read the screenshot description</summary><p id="product-dialog-description"></p></details>
-  <div class="product-scroll" tabindex="0" role="region" aria-label="Enlarged product screenshot"><div class="product-shot" id="product-dialog-shot"><img id="product-dialog-image" alt=""></div></div>
+  <div class="product-scroll" tabindex="0" role="region" aria-label="Enlarged product screenshot"></div>
+  <details class="product-dialog-description"><summary>Read the screenshot description</summary><div id="product-dialog-description"></div></details>
 </dialog>
 
 <section class="section" id="features">
@@ -861,23 +929,72 @@ var MAP_MARKS={"TR":[600,136.3],"PH":[843.9,240.9],"CL":[300.3,443]};
   s.setAttribute('aria-valuetext',v+' percent. '+(next?(next[0]-v)+' percent more to reach the '+next[1]+'.':'Stretch target reached.'));}
  s.addEventListener('input',upd);upd();})();
 
-// Product screenshots: user-controlled, with native modal keyboard/focus handling.
+// Native vertical scroll snap keeps wheel and touch scrolling on the page at either end.
 (function(){
- var dialog=document.getElementById('product-dialog');
- if(!dialog||typeof dialog.showModal!=='function')return;
- var shot=document.getElementById('product-dialog-shot'),image=document.getElementById('product-dialog-image');
- var title=document.getElementById('product-dialog-title');
- document.querySelectorAll('[data-product-view]').forEach(function(button){
-  button.addEventListener('click',function(){
-   var source=button.querySelector('img'),kind=button.getAttribute('data-product-view');
-   shot.className='product-shot '+kind;
-   image.src=source.getAttribute('src');image.alt=source.alt;
-   image.width=source.width;image.height=source.height;
-   title.textContent=kind==='overview'?'Travel overview':'Duty of care';
-   document.getElementById('product-dialog-description').textContent=document.getElementById(kind+'-description').textContent.trim();
-   dialog.showModal();dialog.querySelector('.product-scroll').scrollLeft=0;
+ var screen=document.querySelector('.product-screen'),shots=screen.children;
+ var pages=document.querySelector('.product-pages'),buttons=pages.querySelectorAll('button');
+ var descriptions=document.querySelectorAll('.product-description'),count=document.querySelector('.product-count');
+ var dialog=document.getElementById('product-dialog'),expand=document.querySelector('.product-expand');
+ var current=-1;
+ count.lastElementChild.textContent=' / '+String(shots.length).padStart(2,'0');
+ function name(i){return buttons[i].querySelector('strong').textContent}
+ function sync(){
+  var index=Math.round(screen.scrollTop/screen.clientHeight);
+  if(index===current||!shots[index])return;
+  current=index;
+  buttons.forEach(function(button,i){
+   button.setAttribute('aria-pressed',i===index);
+   descriptions[i].hidden=i!==index;
+   shots[i].setAttribute('aria-hidden',i!==index);
   });
+  count.querySelector('.sr-only').textContent=name(index)+', page ';
+  count.querySelector('b').textContent=String(index+1).padStart(2,'0');
+ }
+ function select(index){
+  screen.scrollTo({top:index*screen.clientHeight,behavior:rm||dialog.open?'instant':'smooth'});
+ }
+ buttons.forEach(function(button,i){button.addEventListener('click',function(){select(i)})});
+ screen.addEventListener('scroll',sync);
+ // A single mouse-wheel notch can fall short of the next snap point.
+ // Leave continuous scrolling, pinch zoom and outward movement to the browser.
+ screen.addEventListener('wheel',function(event){
+  if(event.ctrlKey||event.shiftKey||Math.abs(event.deltaX)>=Math.abs(event.deltaY))return;
+  if(!event.deltaMode&&Math.abs(event.deltaY)<40)return;
+  if(Math.abs(screen.scrollTop-current*screen.clientHeight)>1)return;
+  var next=current+Math.sign(event.deltaY);
+  if(shots[next]){event.preventDefault();select(next)}
+ },{passive:false});
+ screen.addEventListener('keydown',function(event){
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='Enter'&&!expand.hidden){event.preventDefault();open();return}
+  var keys={ArrowDown:current+1,ArrowRight:current+1,ArrowUp:current-1,ArrowLeft:current-1,Home:0,End:shots.length-1};
+  if(shots[keys[event.key]]){event.preventDefault();select(keys[event.key])}
  });
+ sync();
+
+ if(typeof dialog.showModal!=='function')return;
+ var zoom=dialog.querySelector('.product-scroll'),choices=pages.cloneNode(true);
+ var zoomButtons=choices.querySelectorAll('button');
+ dialog.querySelector('h2').after(choices);
+ function enlarge(index){
+  zoomButtons.forEach(function(button,i){button.setAttribute('aria-pressed',i===index)});
+  document.getElementById('product-dialog-title').textContent=name(index);
+  document.getElementById('product-dialog-description').replaceChildren(descriptions[index].querySelector('div').cloneNode(true));
+  var shot=shots[index].cloneNode(true);
+  shot.removeAttribute('aria-hidden');
+  zoom.replaceChildren(shot);
+  zoom.scrollLeft=0;
+ }
+ zoomButtons.forEach(function(button,i){
+  button.addEventListener('click',function(){select(i);enlarge(i)});
+ });
+ expand.hidden=false;
+ function open(){
+  enlarge(current);dialog.showModal();dialog.scrollTop=0;
+ }
+ expand.addEventListener('click',open);
+ screen.style.cursor='zoom-in';
+ screen.addEventListener('click',open);
  document.getElementById('product-dialog-close').addEventListener('click',function(){dialog.close()});
 })();
 
